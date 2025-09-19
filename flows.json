@@ -1,0 +1,462 @@
+[
+    {
+        "id": "1dacc663fc3115d9",
+        "type": "tab",
+        "label": "aula05(07/05)",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7512859a103b4f8d",
+        "type": "comment",
+        "z": "1dacc663fc3115d9",
+        "name": "Leitura de Dados-Tabela",
+        "info": "",
+        "x": 490,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ce0c237506128027",
+        "type": "function",
+        "z": "1dacc663fc3115d9",
+        "name": "Montar SQL",
+        "func": "msg.topic = \"SELECT * FROM clientes LIMIT 10\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 140,
+        "wires": [
+            [
+                "dd052c7724323b15"
+            ]
+        ]
+    },
+    {
+        "id": "dd052c7724323b15",
+        "type": "mysql",
+        "z": "1dacc663fc3115d9",
+        "mydb": "5ebeffecfeeaeba7",
+        "name": "Mawa",
+        "x": 530,
+        "y": 140,
+        "wires": [
+            [
+                "291bb09b502b6a59",
+                "8c22fc82d9b4cd5f"
+            ]
+        ]
+    },
+    {
+        "id": "8c22fc82d9b4cd5f",
+        "type": "debug",
+        "z": "1dacc663fc3115d9",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "291bb09b502b6a59",
+        "type": "function",
+        "z": "1dacc663fc3115d9",
+        "name": "Formatar HTML",
+        "func": "let dados = msg.payload;\nlet html = `\n<table>\n\t<tr>\n\t\t<th>Nome  </th>\n\t\t<th>Idade </th>\t\t\n\t\t<th>CPF </th>\n\t\t<th>Número </th>\n\t</tr>`;\nfor (let linha of dados) {\n\thtml += `\n\t<tr>\n\t\t<td>${linha.nome}</td>\n\t\t<td>${linha.idade}</td>\t\n\t\t<td>${linha.cpf}</td>\n\t\t<td>${linha.numero}</td>\n\t</tr>`;\n}\nhtml += '</table>';\nmsg.payload = html;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 200,
+        "wires": [
+            [
+                "84ab033b166a6bd4"
+            ]
+        ]
+    },
+    {
+        "id": "d941d8e081a19b66",
+        "type": "ui_button",
+        "z": "1dacc663fc3115d9",
+        "name": "",
+        "group": "2ee57a6eb3e48c43",
+        "order": 2,
+        "width": 10,
+        "height": 1,
+        "passthru": false,
+        "label": "Atualizar Banco",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 180,
+        "y": 140,
+        "wires": [
+            [
+                "ce0c237506128027"
+            ]
+        ]
+    },
+    {
+        "id": "84ab033b166a6bd4",
+        "type": "ui_template",
+        "z": "1dacc663fc3115d9",
+        "group": "2ee57a6eb3e48c43",
+        "name": "",
+        "order": 1,
+        "width": 10,
+        "height": 4,
+        "format": "<style>\n\ttable {\n\t\twidth: 100%;\n\t\tborder-collapse: collapse;\n\t\tfont-family: Arial;\n\t\tfont-size: 14px;\n\t}\n\tth,\n\ttd {\n\t\tpadding: 10px;\n\t\tborder: 1px solid #ccc;\n\t\ttext-align: center;\n\t\tvertical-align: middle;\t\n\t}\n\tth {\n\t\tbackground-color: #4CAF50;\n\t\tcolor: white;\n\t}\n</style>\n\n<div ng-bind-html=\"msg.payload\"></div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 920,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5b9ece7f1159e277",
+        "type": "mysql",
+        "z": "1dacc663fc3115d9",
+        "mydb": "5ebeffecfeeaeba7",
+        "name": "",
+        "x": 590,
+        "y": 480,
+        "wires": [
+            [
+                "ed6bc23c46eb825a"
+            ]
+        ]
+    },
+    {
+        "id": "ed6bc23c46eb825a",
+        "type": "debug",
+        "z": "1dacc663fc3115d9",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "584c03adcb61cd61",
+        "type": "ui_form",
+        "z": "1dacc663fc3115d9",
+        "name": "Adicionar Clientes",
+        "label": "",
+        "group": "785239ae696b63bd",
+        "order": 1,
+        "width": 7,
+        "height": 1,
+        "options": [
+            {
+                "label": "Nome",
+                "value": "Nome",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Idade",
+                "value": "Idade",
+                "type": "number",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "CPF",
+                "value": "CPF",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Número",
+                "value": "Número",
+                "type": "number",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "Nome": "",
+            "Idade": "",
+            "CPF": "",
+            "Número": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "cancel",
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "x": 190,
+        "y": 400,
+        "wires": [
+            [
+                "e8d71c2a434e7f67"
+            ]
+        ]
+    },
+    {
+        "id": "e8d71c2a434e7f67",
+        "type": "function",
+        "z": "1dacc663fc3115d9",
+        "name": "Adicionando",
+        "func": "let p = msg.payload || {};\n\nlet nome = p.Nome || \"\";\nlet idade = p.Idade || 0;\nlet cpf = p.CPF || \"\";\nlet numero = p.Número || \"\";\n\nmsg.topic = \"INSERT INTO clientes (nome, idade, cpf, numero) VALUES (?, ?, ?, ?)\";\nmsg.payload = [nome, idade, cpf, numero];\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 400,
+        "wires": [
+            [
+                "5b9ece7f1159e277"
+            ]
+        ]
+    },
+    {
+        "id": "c9c401c2dc91be5e",
+        "type": "comment",
+        "z": "1dacc663fc3115d9",
+        "name": "Modificando a Tabela",
+        "info": "",
+        "x": 480,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "9c5465a1b3d95f4c",
+        "type": "function",
+        "z": "1dacc663fc3115d9",
+        "name": "Alterando",
+        "func": "let p = msg.payload || {};\n\nlet nome = p.Nome || \"\";\nlet idade = p.Idade || 0;\nlet cpf = p.CPF || \"\";\nlet numero = p.Número || \"\";\n\n// Monta o SQL update\nmsg.topic = \"UPDATE clientes SET nome = ?, idade = ?, numero = ? WHERE cpf = ?\";\nmsg.payload = [nome, idade, numero, cpf];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 500,
+        "wires": [
+            [
+                "5b9ece7f1159e277"
+            ]
+        ]
+    },
+    {
+        "id": "6e4ebfa2dfc434f5",
+        "type": "ui_form",
+        "z": "1dacc663fc3115d9",
+        "name": "Alterar Clientes",
+        "label": "",
+        "group": "ece7788fc63c5ddc",
+        "order": 1,
+        "width": 7,
+        "height": 1,
+        "options": [
+            {
+                "label": "Nome",
+                "value": "Nome",
+                "type": "text",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Idade",
+                "value": "Idade",
+                "type": "number",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "CPF Antigo",
+                "value": "CPF",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Número",
+                "value": "Número",
+                "type": "number",
+                "required": false,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "Nome": "",
+            "Idade": "",
+            "CPF": "",
+            "Número": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "cancel",
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "x": 200,
+        "y": 500,
+        "wires": [
+            [
+                "9c5465a1b3d95f4c"
+            ]
+        ]
+    },
+    {
+        "id": "6e1c81ce27de540b",
+        "type": "function",
+        "z": "1dacc663fc3115d9",
+        "name": "Deletando",
+        "func": "let p = msg.payload || {};\n\nlet nome = p.Nome || \"\";\nlet idade = p.Idade || 0;\nlet cpf = p.CPF || \"\";\nlet numero = p.Número || \"\";\n\n\nmsg.topic = \"DELETE FROM clientes WHERE cpf = ?\";\nmsg.payload = [cpf];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 580,
+        "wires": [
+            [
+                "5b9ece7f1159e277"
+            ]
+        ]
+    },
+    {
+        "id": "333f91e239c530c9",
+        "type": "ui_form",
+        "z": "1dacc663fc3115d9",
+        "name": "Deletar Clientes",
+        "label": "",
+        "group": "8edab34fb9899c67",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "CPF Cliente",
+                "value": "CPF",
+                "type": "text",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "CPF": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "cancel",
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "x": 220,
+        "y": 580,
+        "wires": [
+            [
+                "6e1c81ce27de540b"
+            ]
+        ]
+    },
+    {
+        "id": "5ebeffecfeeaeba7",
+        "type": "MySQLdatabase",
+        "name": "Mawa",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "mawa",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "2ee57a6eb3e48c43",
+        "type": "ui_group",
+        "name": "Leitura Clientes ",
+        "tab": "85c517c7e108d0c3",
+        "order": 1,
+        "disp": true,
+        "width": 10,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "785239ae696b63bd",
+        "type": "ui_group",
+        "name": "Salvar na Tabela",
+        "tab": "85c517c7e108d0c3",
+        "order": 2,
+        "disp": true,
+        "width": 7,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ece7788fc63c5ddc",
+        "type": "ui_group",
+        "name": "Alterar na Tabela",
+        "tab": "85c517c7e108d0c3",
+        "order": 3,
+        "disp": true,
+        "width": 7,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "8edab34fb9899c67",
+        "type": "ui_group",
+        "name": "Deletar na Tabela",
+        "tab": "85c517c7e108d0c3",
+        "order": 4,
+        "disp": true,
+        "width": 7,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "85c517c7e108d0c3",
+        "type": "ui_tab",
+        "name": "Banco de Dados",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    }
+]
